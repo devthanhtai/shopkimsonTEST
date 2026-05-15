@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập | KIM SƠN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="video-bg"><video autoplay loop muted playsinline><source src="background.mp4" type="video/mp4"></video><div class="overlay"></div></div>
+    <div class="hero">
+        <div class="card" style="width: 380px; padding: 40px;">
+            <h2 style="margin-bottom: 25px;">ĐĂNG <span class="blue">NHẬP</span></h2>
+            <input type="text" id="log_u" placeholder="Tên đăng nhập" style="width:100%; padding:14px; margin-bottom:15px; border-radius:12px; border:none; background:rgba(0,0,0,0.5); color:white;">
+            <input type="password" id="log_p" placeholder="Mật khẩu" style="width:100%; padding:14px; margin-bottom:25px; border-radius:12px; border:none; background:rgba(0,0,0,0.5); color:white;">
+            <button onclick="handleLogin(document.getElementById('log_u').value, document.getElementById('log_p').value)" class="btn-main" style="width:100%; cursor:pointer;">ĐĂNG NHẬP</button>
+            <p style="margin-top:20px; font-size:14px;">Chưa có tài khoản? <a href="dangky.html" style="color:var(--blue); text-decoration:none;">Tạo ngay</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

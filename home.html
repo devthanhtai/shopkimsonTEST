@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | KIM SƠN SHOP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 380px; margin: 25px auto; }
+        .btn-main, .btn-sub { width: 100%; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50px; font-size: 13px; font-weight: bold; text-decoration: none; text-transform: uppercase; transition: 0.3s; margin: 0 !important; box-sizing: border-box; }
+        .btn-main { background: #fff; color: #000; border: 2px solid #fff; box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+        .btn-sub { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+        .btn-sub:hover { background: rgba(77, 166, 255, 0.2); color: #4da6ff; border-color: #4da6ff; }
+        .user-panel { padding: 35px !important; border-radius: 30px !important; background: rgba(0,0,0,0.2) !important; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+    <div class="video-bg"><video autoplay loop muted playsinline><source src="background.mp4" type="video/mp4"></video><div class="overlay"></div></div>
+    <section class="hero" style="min-height: 100vh; display: flex; align-items: center;">
+        <div class="container">
+            <h1 class="animate-top" style="font-size: 40px;">KHO ACC <span class="blue">KIM SƠN</span></h1>
+            <div class="user-panel">
+                <p>Chào mừng trở lại, <b class="blue" id="user-name">Đang tải...</b></p>
+                <div class="balance-box">Số dư: <span id="user-balance" style="color: #4da6ff; font-weight: 900; font-size: 20px;">0đ</span></div>
+                <div class="hero-btns">
+                    <a href="shop.html" class="btn-main">MUA ACC</a>
+                    <a href="https://zalo.me/0388745385" target="_blank" class="btn-sub">LIÊN HỆ</a>
+                    <a href="napthe.html" class="btn-sub">NẠP THẺ</a>
+                    <a href="vongquay.html" class="btn-sub">VÒNG QUAY</a>
+                    <a href="huongdan.html" class="btn-sub">WIKI SHOP</a>
+                    <a href="profile.html" class="btn-sub">CÀI ĐẶT</a>
+                </div>
+                <div style="margin-top: 25px;"><a href="#" onclick="logout()" style="color: #ff4d4d; text-decoration: none; font-size: 11px; font-weight: bold;">[ ĐĂNG XUẤT ]</a></div>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = localStorage.getItem('isLogin');
+            if (!user) return window.location.href = "index.html";
+            document.getElementById('user-name').innerText = user;
+            let userData = (JSON.parse(localStorage.getItem('shop_users')) || []).find(u => u.username === user);
+            if (userData) document.getElementById('user-balance').innerText = (userData.balance || 0).toLocaleString() + "đ";
+        });
+    </script>
+</body>
+</html>

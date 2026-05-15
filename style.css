@@ -1,0 +1,33 @@
+:root { --blue: #4da6ff; --dark: #0a0a0a; --glass: rgba(255, 255, 255, 0.1); }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+body { background: var(--dark); color: white; overflow-x: hidden; }
+
+.video-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.video-bg video { width: 100%; height: 100%; object-fit: cover; }
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); }
+
+.container { max-width: 1200px; margin: auto; padding: 0 20px; }
+.blue { color: var(--blue); text-shadow: 0 0 20px rgba(77, 166, 255, 0.8); }
+
+nav { display: flex; justify-content: space-between; padding: 20px 5%; align-items: center; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 24px; font-weight: 900; color: var(--blue); }
+.menu a { color: white; text-decoration: none; margin-left: 25px; font-weight: bold; font-size: 14px; }
+
+.hero { height: 85vh; display: flex; align-items: center; text-align: center; justify-content: center; }
+.hero h1 { font-size: 65px; font-weight: 900; letter-spacing: -2px; }
+.hero-btns { margin-top: 35px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+
+.btn-main { background: white; color: black; padding: 14px 40px; border-radius: 35px; text-decoration: none; font-weight: bold; transition: 0.3s; border: 2px solid white; display: inline-block; }
+.btn-sub { background: transparent; border: 2px solid white; color: white; padding: 14px 40px; border-radius: 35px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; }
+.btn-sub:hover { background: rgba(255,255,255,0.1); }
+
+.user-panel { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); padding: 40px; border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.1); display: inline-block; }
+.balance-box { font-size: 24px; font-weight: bold; margin: 15px 0; padding: 10px 30px; background: rgba(0, 0, 0, 0.4); border-radius: 15px; display: inline-block; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 50px 0; }
+.card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; text-align: center; transition: 0.3s; }
+.card:hover { transform: translateY(-10px); border-color: var(--blue); }
+.card img { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+
+.title { text-align: center; font-size: 28px; margin-top: 60px; text-transform: uppercase; }
+footer { text-align: center; padding: 40px; background: rgba(0,0,0,0.8); color: #888; font-size: 14px; }

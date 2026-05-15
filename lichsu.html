@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch Sử Nạp | KIM SƠN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home_style.css">
+</head>
+<body>
+    <div class="video-bg">
+        <video autoplay loop muted playsinline><source src="background.mp4" type="video/mp4"></video>
+        <div class="overlay"></div>
+    </div>
+
+    <header id="navbar"></header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="user-panel" style="width: 90%; max-width: 800px;">
+                <h2 class="blue" style="margin-bottom: 20px;">LỊCH SỬ NẠP THẺ</h2>
+                
+                <table style="width: 100%; border-collapse: collapse; color: white; font-size: 14px;">
+                    <thead>
+                        <tr style="background: rgba(77, 166, 255, 0.3);">
+                            <th style="padding: 10px; border: 1px solid rgba(255,255,255,0.1);">Thời gian</th>
+                            <th style="padding: 10px; border: 1px solid rgba(255,255,255,0.1);">Loại thẻ</th>
+                            <th style="padding: 10px; border: 1px solid rgba(255,255,255,0.1);">Mệnh giá</th>
+                            <th style="padding: 10px; border: 1px solid rgba(255,255,255,0.1);">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-content">
+                        </tbody>
+                </table>
+
+                <div style="margin-top: 20px;">
+                    <a href="home.html" class="btn-sub" style="padding: 10px 20px;">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = localStorage.getItem('isLogin');
+            const history = JSON.parse(localStorage.getItem('nap_history')) || [];
+            const content = document.getElementById('history-content');
+
+            // Lọc lịch sử của đúng người đang đăng nhập
+            const userHistory = history.filter(h => h.username === user);
+
+            if(userHistory.length === 0) {
+                content.innerHTML = `<tr><td colspan="4" style="padding:20px;">Bạn chưa có giao dịch nào.</td></tr>`;
+            } else {
+                userHistory.reverse().forEach(item => {
+                    content.innerHTML += `
+                        <tr>
+                            <td style="padding:10px; border: 1px solid rgba(255,255,255,0.1);">${item.date}</td>
+                            <td style="padding:10px; border: 1px solid rgba(255,255,255,0.1);">${item.type}</td>
+                            <td style="padding:10px; border: 1px solid rgba(255,255,255,0.1);">${item.amount}đ</td>
+                            <td style="padding:10px; border: 1px solid rgba(255,255,255,0.1); color: #ffcc00;">${item.status}</td>
+                        </tr>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nạp Thẻ Cào | KIM SƠN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-bg">
+        <video autoplay loop muted playsinline><source src="background.mp4" type="video/mp4"></video>
+        <div class="overlay"></div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="user-panel" style="width: 450px; padding: 30px;">
+                <h3 class="blue" style="margin-bottom: 20px;"><i class="fa fa-credit-card"></i> NẠP THẺ CÀO</h3>
+                
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label style="font-size: 12px; color: #4da6ff;">LOẠI THẺ</label>
+                    <select id="card_type" style="width:100%; padding:12px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:10px;">
+                        <option value="VIETTEL">Viettel</option>
+                        <option value="VINAPHONE">Vinaphone</option>
+                        <option value="MOBIFONE">Mobifone</option>
+                    </select>
+                </div>
+
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label style="font-size: 12px; color: #4da6ff;">MỆNH GIÁ</label>
+                    <select id="card_amount" style="width:100%; padding:12px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:10px;">
+                        <option value="20000">20.000đ</option>
+                        <option value="50000">50.000đ</option>
+                        <option value="100000">100.000đ</option>
+                    </select>
+                </div>
+
+                <input type="text" id="card_code" placeholder="Nhập mã thẻ..." style="width:100%; padding:12px; margin-bottom:10px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:10px;">
+                <input type="text" id="card_seri" placeholder="Nhập seri thẻ..." style="width:100%; padding:12px; margin-bottom:20px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.1); border-radius:10px;">
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button onclick="submitCard()" class="btn-main" style="flex: 2; padding: 12px; cursor: pointer; border: none; font-weight: bold;">GỬI THẺ</button>
+                    <a href="lichsu.html" class="btn-sub" style="flex: 1; padding: 12px; text-decoration: none; font-size: 13px; text-align: center;">LỊCH SỬ</a>
+                </div>
+
+                <a href="nap_bank.html" class="btn-sub" style="display: block; width: 100%; padding: 15px; text-decoration: none; border-color: #4da6ff; color: #4da6ff; font-weight: bold; background: rgba(77, 166, 255, 0.1);">
+                    <i class="fa fa-university"></i> NẠP CHUYỂN KHOẢN (ATM/MOMO)
+                </a>
+
+                <div style="margin-top: 15px;">
+                    <a href="home.html" style="color: #aaa; text-decoration: none; font-size: 12px;">← Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

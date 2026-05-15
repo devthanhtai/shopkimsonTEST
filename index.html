@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIM SƠN | SHOP ACC FF UY TÍN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-bg">
+        <video autoplay loop muted playsinline>
+            <source src="background.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+    </div>
+
+    <header id="navbar">
+        <nav>
+            <div class="logo">KIM SON</div>
+            <div class="menu">
+                <a href="#">Mua Acc FF</a>
+                <a href="#">Nạp Thẻ</a>
+                <a href="#">Tin Tức</a>
+            </div>
+            <div class="auth-top">
+                <a href="dangnhap.html">Đăng nhập</a>
+                <a href="dangky.html" class="btn-signup-top">Tạo tài khoản</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate-top">KHO ACC <span class="blue">KIM SƠN</span></h1>
+            <p>Hệ thống mua bán tài khoản Free Fire tự động, bảo mật và uy tín hàng đầu Việt Nam.</p>
+            
+            <div class="hero-btns">
+                <a href="dangnhap.html" class="btn-main">ĐĂNG NHẬP</a>
+                <a href="dangky.html" class="btn-sub">ĐĂNG KÝ</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="text-align: center; margin-top: 50px;">
+        <h2 class="title" style="color: white; letter-spacing: 2px;">DANH MỤC GAME</h2>
+        <div id="product-list" class="grid">
+            </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Tự động kiểm tra: Nếu đã đăng nhập rồi thì tự nhảy sang home.html
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('isLogin')) {
+                window.location.href = "home.html";
+            }
+        });
+    </script>
+</body>
+</html>
